@@ -1,3 +1,10 @@
 {
-  "buildCommand": "python manage.py migrate --noinput && python manage.py seed_nextora --catalog-only --if-empty"
+  "buildCommand": "python manage.py migrate --noinput && python manage.py seed_nextora --catalog-only --if-empty",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://perfume-storefront-eight.vercel.app/",
+      "permanent": false
+    }
+  ]
 }
