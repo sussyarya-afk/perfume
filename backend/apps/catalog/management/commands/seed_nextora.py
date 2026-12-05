@@ -302,9 +302,14 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--catalog-only", action="store_true")
+        parser.add_argument("--if-empty", action="store_true")
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if options["if_empty"] and Product.objects.exists():
+            self.stdout.write("Catalog already populated. Skipping seed.")
+            return
+
         collection_map = {}
         for col_data in COLLECTIONS:
             col, _ = Collection.objects.update_or_create(
